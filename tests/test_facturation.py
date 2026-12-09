@@ -24,16 +24,23 @@ def test_port_offert_a_partir_de_50_euros():
 # --- À compléter (TP 1) ------------------------------------------------------
 
 def test_remise_volume_5_pourcent():
+    # [TP1 - Ex 2.1] Remplace le pytest.fail(...) d'origine.
+    # Résultat attendu calculé A LA MAIN d'après la spécification.
     # 200 EUR HT -> remise 5 % -> 190 EUR -> port offert -> 190 x 1,20 = 228 EUR TTC
     assert calcul_facture([("a", 200.0, 1)], "standard") == pytest.approx(228.0)
 
 
 def test_remise_volume_valeur_limite_100():
+    # [TP1 - Ex 2.2] Remplace le pytest.fail(...) d'origine.
+    # Test de valeur limite : 100 EUR est INCLUS dans la tranche à 5 %.
+    # Ce test échouait avant la correction (le code renvoyait 120 EUR, sans remise).
     # 100 EUR HT (inclus) -> remise 5 % -> 95 EUR -> port offert -> 95 x 1,20 = 114 EUR TTC
     assert calcul_facture([("a", 100.0, 1)], "standard") == pytest.approx(114.0)
 
 
 def test_facture_vide_refusee():
+    # [TP1 - Ex 2.4] Remplace le pytest.fail(...) d'origine.
+    # Une facture sans ligne doit lever une ValueError (spécification, point 7).
     with pytest.raises(ValueError):
         calcul_facture([], "standard")
 

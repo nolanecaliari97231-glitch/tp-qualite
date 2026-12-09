@@ -4,11 +4,17 @@
 
 
 def calcul_facture(l, t, c=None):
+    # [TP1 - Ex 2.4] Ajout : la spécification (point 7) demande une ValueError
+    # pour une facture sans aucune ligne. Avant, le code calculait quand même
+    # une facture (sous-total 0 + frais de port).
     if not l:
         raise ValueError("facture vide")
     s = 0
     for x in l:
         s = s + x[1] * x[2]
+    # [TP1 - Ex 2.3] Correction : "> 100" et "> 500" remplacés par ">= 100" et ">= 500"
+    # car la spécification dit "de 100 EUR (inclus)" et "500 EUR et plus".
+    # Bug trouvé grâce au test de la valeur limite 100 EUR (Ex 2.2).
     if s >= 100:
         if s >= 500:
             s = s * 0.90
@@ -39,6 +45,9 @@ def resume_facture(l, t, c=None):
     for x in l:
         s = s + x[1] * x[2]
     r = 0
+    # [TP1 - Ex 2.3] Correction : "> 100" et "> 500" remplacés par ">= 100" et ">= 500"
+    # car la spécification dit "de 100 EUR (inclus)" et "500 EUR et plus".
+    # Bug trouvé grâce au test de la valeur limite 100 EUR (Ex 2.2).
     if s >= 100:
         if s >= 500:
             r = 10
