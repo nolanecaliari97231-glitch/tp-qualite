@@ -24,15 +24,18 @@ def test_port_offert_a_partir_de_50_euros():
 # --- À compléter (TP 1) ------------------------------------------------------
 
 def test_remise_volume_5_pourcent():
-    pytest.fail("TODO : une facture de 200 EUR HT doit recevoir 5 % de remise")
+    # 200 EUR HT -> remise 5 % -> 190 EUR -> port offert -> 190 x 1,20 = 228 EUR TTC
+    assert calcul_facture([("a", 200.0, 1)], "standard") == pytest.approx(228.0)
 
 
 def test_remise_volume_valeur_limite_100():
-    pytest.fail("TODO : et pile 100 EUR ? Relisez la spécification (>= ou > ?)")
+    # 100 EUR HT (inclus) -> remise 5 % -> 95 EUR -> port offert -> 95 x 1,20 = 114 EUR TTC
+    assert calcul_facture([("a", 100.0, 1)], "standard") == pytest.approx(114.0)
 
 
 def test_facture_vide_refusee():
-    pytest.fail("TODO : une liste de lignes vide doit lever ValueError")
+    with pytest.raises(ValueError):
+        calcul_facture([], "standard")
 
 
 # --- À compléter (TD) --------------------------------------------------------
